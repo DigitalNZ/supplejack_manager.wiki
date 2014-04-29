@@ -38,9 +38,9 @@ Allows the operator to paginate through a API and specify the name of the parame
 
 The above example will execute the following requests:  
 
-`http://gdata.youtube.com/feeds/api/videos?start-index=1&max-results=50
-http://gdata.youtube.com/feeds/api/videos?start-index=51&max-results=50
-http://gdata.youtube.com/feeds/api/videos?start-index=101&max-results=50
+`http://gdata.youtube.com/feeds/api/videos?start-index=1&max-results=50  
+http://gdata.youtube.com/feeds/api/videos?start-index=51&max-results=50  
+http://gdata.youtube.com/feeds/api/videos?start-index=101&max-results=50  
 etc...`
 
 The total_selector option is to extract the total amount of records so that the paginator knows when to stop.  
