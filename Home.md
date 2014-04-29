@@ -8,12 +8,12 @@ The harvester manager is a rails application that provides a visual interface in
 * Suppress a collection in the Supplejack API.
 * View all suppressed collections in the Supplejack API.
 * Define rules for checking links in the Supplejack API.
-* View the statistics for the link checker. (which links were suppressed on a given day etc).  
+* View the statistics for the link checker
 
+## Writing parser scripts
 * [[Parser DSL (Domain Specific Language)|Parser-DSL-(Domain-Specific-Language)]]
+* [[Validations|Validations]]
+* [[XML-Namespaces|XML-Namespaces]]
 * [[Attribute-Transformation-Options|Attribute-Transformation-Options]]
 * [[Enrichment|Enrichment]]
 * [[Modifiers|Modifiers]]
-* [[Snippets|Snippets]]
-* [[Validations|Validations]]
-* [[XML-Namespaces|XML-Namespaces]]
