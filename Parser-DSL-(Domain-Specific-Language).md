@@ -13,7 +13,7 @@ The base_url method allows the operator to specify where to fetch the harvest re
 `base_url production: "file:///data/sites/harvester/production/nz_museum.xml"`  
 
 ### All the files in a directory
-`    Dir.glob('/export/home/harvest/nlnzcat/updates/*').sort.each do |filename|
+    `    Dir.glob('/export/home/harvest/nlnzcat/updates/*').sort.each do |filename|
       base_url "file://#{filename}"
     end`
 
