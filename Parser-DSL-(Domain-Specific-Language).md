@@ -13,9 +13,9 @@ The base_url method allows the operator to specify where to fetch the harvest re
 `base_url production: "file:///data/sites/harvester/production/nz_museum.xml"`  
 
 ### All the files in a directory
-    `Dir.glob('/export/home/harvest/nlnzcat/updates/*').sort.each do |filename|
+    Dir.glob('/export/home/harvest/nlnzcat/updates/*').sort.each do |filename|
          base_url "file://#{filename}"
-     end`
+     end
 
 ## Authentication
 
@@ -39,10 +39,10 @@ Allows the operator to paginate through a API and specify the name of the parame
 
 The above example will execute the following requests:  
 
-    `http://gdata.youtube.com/feeds/api/videos?start-index=1&max-results=50
-     http://gdata.youtube.com/feeds/api/videos?start-index=51&max-results=50
-     http://gdata.youtube.com/feeds/api/videos?start-index=101&max-results=50  
-     etc...`
+    http://gdata.youtube.com/feeds/api/videos?start-index=1&max-results=50
+    http://gdata.youtube.com/feeds/api/videos?start-index=51&max-results=50
+    http://gdata.youtube.com/feeds/api/videos?start-index=101&max-results=50  
+    etc...
 
 The total_selector option is to extract the total amount of records so that the paginator knows when to stop.  
 
@@ -53,18 +53,19 @@ The type option refers to the weather the pagination is implemented by specifiyi
 
 The operator can use the reject_if directive to reject records which match the criteria specified.  
 
-`reject_if do`
-  `get(:title).find_with(/Weekly Review/).present?`
-`end`
+    reject_if do
+      get(:title).find_with(/Weekly Review/).present?
+    end
 
 ## Delete records
 ### delete_if
 
 The operator can use the delete_if directive to mark records as deleted in the api which match the criteria specified.  
 
-`delete_if do`
-  `get(:title).find_with(/Weekly Review/).present?`
-`end`
+    delete_if do
+      get(:title).find_with(/Weekly Review/).present?`
+    end  
+
 When the block of code returns a true value the record will be marked as deleted in the API. In the particular case above all records with a title that matches "Weekly Review" will be deleted.  
 
 ## Throttling
@@ -72,14 +73,12 @@ When the block of code returns a true value the record will be marked as deleted
 
 To throttle the requests to a specific host add a throttle directive to the parser configuration.  
 
-`class TestParser < HarvesterCore::Xml::Base`
-
-  `throttle :host => "gdata.youtube.com", :delay => 10`
-  
-`end`
+    class TestParser < HarvesterCore::Xml::Base
+      throttle :host => "gdata.youtube.com", :delay => 10
+    end
 
 The effect of the throttle directive above will be that requests to the gdata.youtube.com host will be at least 10 seconds apart from each other.  
-
+  
 Fractions of a second are also allowed for finer grained control.
 
 ## Request timeout
@@ -87,11 +86,10 @@ Fractions of a second are also allowed for finer grained control.
 
 To change the length of time that the harvester will wait before timing out a request you can do the following:
 
-`class TestParser < HarvesterCore::Xml::Base`
+    class TestParser < HarvesterCore::Xml::Base
+      request_timeout 60000
+    end  
 
-  `request_timeout 60000`
-  
-`end`
 _Note:_ The time is in milliseconds, so the above example will set a request timeout of 60 seconds
 
 ## Harvesting non-primary sources
