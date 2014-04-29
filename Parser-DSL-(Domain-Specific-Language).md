@@ -3,19 +3,19 @@
 The base_url method allows the operator to specify where to fetch the harvest resources from. It accepts a URL or a absolute path in disk. Additionally the operator can specify different urls/paths for each environment.
 
 ### Web resource  
-`base_url "http://gdata.youtube.com/feeds/api/videos"`  
+    base_url "http://gdata.youtube.com/feeds/api/videos"
 
 ### Path
-`base_url "file:///data/sites/harvester/resources/nz_museum.xml"`  
+    base_url "file:///data/sites/harvester/resources/nz_museum.xml"
 
 ### Different paths per environment
-`base_url staging: "file:///data/sites/harvester/staging/nz_museum.xml"`  
-`base_url production: "file:///data/sites/harvester/production/nz_museum.xml"`  
+    base_url staging: "file:///data/sites/harvester/staging/nz_museum.xml"
+    base_url production: "file:///data/sites/harvester/production/nz_museum.xml"
 
 ### All the files in a directory
     Dir.glob('/export/home/harvest/nlnzcat/updates/*').sort.each do |filename|
-         base_url "file://#{filename}"
-     end
+      base_url "file://#{filename}"
+    end
 
 ## Authentication
 
@@ -24,7 +24,7 @@ Allows to the operator to add HTTP Basic Authentication to all requests executed
 
 The first string is the username and the second is the password.  
 
-`basic_auth "username", "password"`  
+    basic_auth "username", "password"
   
 This will basically append "username:password" to the URL's of the requests executed by this parser. So a request to: "http://gdata.youtube.com/feeds/api/videos" will be converted to "http://username:password@gdata.youtube.com/feeds/api/videos"
 
@@ -33,9 +33,8 @@ This will basically append "username:password" to the URL's of the requests exec
 
 Allows the operator to paginate through a API and specify the name of the parameters used by the particular API as well as the values for those parameters.  
 
-`base_url "http://gdata.youtube.com/feeds/api/videos"`
-
-`paginate page_parameter: "start-index", type: "item", per_page_parameter: "max-results", per_page: 50, page: 1, total_selector: "//openSearch:totalResults"`  
+    base_url "http://gdata.youtube.com/feeds/api/videos"
+    paginate page_parameter: "start-index", type: "item", per_page_parameter: "max-results", per_page: 50, page: 1, total_selector: "//openSearch:totalResults"
 
 The above example will execute the following requests:  
 
