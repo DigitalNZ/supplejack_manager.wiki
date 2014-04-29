@@ -1,5 +1,3 @@
-# Snippets
-
 Snippets allow the harvest operator to create pieces of code that can be used across different parsers.
 
 ## Default Values
