@@ -214,9 +214,8 @@ end
 ```
 
 ## OAI Specific
-(this line seems wrong - the default OAI implementation should not specify a "set" at all)
 
-By default, the OAI implementation uses &metadataPrefix=oai_dc with no set value, but these can be configured on a per-parser basis, as below:
+By default, the OAI implementation uses &metadataPrefix=oai_dc with no set specified, but these can be configured on a per-parser basis, as below:
 
 ### MetadataPrefix
 
@@ -231,6 +230,8 @@ metadata_prefix 'oai_dc_mm'
 base_url "http://emu.tepapa.govt.nz/oai/oai.php"
 set 'CEISMIC'
 ```
+
+When the internal_identifier value is based on the OAI "header/identifier" and the OAI repository maintains information on the status of deleted records, records deleted from the OAI repository will be automatically deleted by Supplejack during subsequent harvests.
 
 ## JSON Specific
 ### Record Selector
